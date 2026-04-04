@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "outline-variant": "#c0c7d1",
+                    "primary": "#004a78",
+                    "error-container": "#ffdad6",
+                    "tertiary-fixed": "#ffdcc4",
+                    "on-secondary-container": "#4e6874",
+                    "secondary": "#48626e",
+                    "on-secondary-fixed": "#021f29",
+                    "primary-fixed-dim": "#9acbff",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-highest": "#e1e3e4",
+                    "on-surface": "#191c1d",
+                    "secondary-container": "#cbe7f5",
+                    "surface-variant": "#e1e3e4",
+                    "on-error-container": "#93000a",
+                    "on-primary-container": "#bddbff",
+                    "background": "#f8f9fa",
+                    "outline": "#717881",
+                    "on-secondary-fixed-variant": "#304a55",
+                    "secondary-fixed-dim": "#afcbd8",
+                    "inverse-on-surface": "#f0f1f2",
+                    "tertiary-fixed-dim": "#ffb77f",
+                    "tertiary": "#6e3800",
+                    "on-surface-variant": "#414750",
+                    "on-tertiary-container": "#ffcfac",
+                    "surface-container-low": "#f3f4f5",
+                    "surface-dim": "#d9dadb",
+                    "surface-container-high": "#e7e8e9",
+                    "surface-tint": "#01629e",
+                    "on-tertiary-fixed": "#2f1500",
+                    "inverse-surface": "#2e3132",
+                    "on-background": "#191c1d",
+                    "secondary-fixed": "#cbe7f5",
+                    "surface": "#f8f9fa",
+                    "surface-bright": "#f8f9fa",
+                    "error": "#ba1a1a",
+                    "tertiary-container": "#914c01",
+                    "on-primary-fixed": "#001d34",
+                    "on-error": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "surface-container": "#edeeef",
+                    "primary-fixed": "#cfe5ff",
+                    "inverse-primary": "#9acbff",
+                    "primary-container": "#00629e",
+                    "on-tertiary-fixed-variant": "#6f3800",
+                    "on-secondary": "#ffffff",
+                    "on-primary-fixed-variant": "#004a79"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Inter"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface antialiased overflow-x-hidden">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full flex justify-between items-center px-6 h-16 bg-slate-50/80 dark:bg-slate-900/80 backdrop-blur-xl shadow-sm dark:shadow-none z-50 font-sans antialiased text-sm tracking-tight">
+<div class="flex items-center gap-8">
+<h1 class="text-lg font-semibold tracking-tighter text-sky-900 dark:text-sky-100">MRI Screening System</h1>
+<div class="hidden md:flex items-center bg-slate-100 dark:bg-slate-800 rounded-full px-4 py-1.5 gap-2">
+<span class="material-symbols-outlined text-slate-500 text-sm">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-64 text-on-surface" placeholder="Search patients..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors duration-200 rounded-full relative">
+<span class="material-symbols-outlined text-slate-600">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-primary rounded-full"></span>
+</button>
+<button class="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors duration-200 rounded-full">
+<span class="material-symbols-outlined text-slate-600">settings</span>
+</button>
+<div class="h-8 w-8 rounded-full overflow-hidden ml-2 ring-2 ring-slate-100">
+<img alt="Radiologist Profile" data-alt="close-up professional portrait of a radiologist in a clean clinical environment with soft natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXA-mqjm6z7cRdh3MQKeKdG2HrO0SGin19ShiMzNvN99BtXmWR3htPhXPQNn3nk3q5Lx3Hb4tYqmzqeVvZ1b2F2is-smxQwuny9tvsyYRWHWzYvMj9pSfxn1O8p-BW6xdmILuHfM9gBYQVpxhm7rzSGEyIJa3LeDfgqBbh6DkEU4EpxLjuUxnOcAeVTLZhruJ0TLhdppP3_IHyCcfKAt6vu68eNg2tqcKFjYUvkIW8lQrZ33gFxY8Ysem5bNePk3crrmyOxNzJzPbA"/>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full flex flex-col p-4 space-y-2 bg-slate-50 dark:bg-slate-950 w-64 h-screen border-r-0 z-40 mt-16 pt-8">
+<div class="mb-8 px-2 flex items-center gap-3">
+<div class="w-10 h-10 bg-primary-container rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">analytics</span>
+</div>
+<div>
+<p class="text-xl font-bold text-sky-900 dark:text-sky-100 leading-tight">Clinical AI</p>
+<p class="text-xs text-slate-500 font-medium uppercase tracking-widest">Radiology Unit</p>
+</div>
+</div>
+<nav class="space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 bg-white dark:bg-slate-900 text-sky-700 dark:text-sky-400 rounded-lg shadow-sm font-bold translate-x-1 transition-all" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-sky-600 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all font-medium" href="#">
+<span class="material-symbols-outlined">cloud_upload</span>
+<span>Upload &amp; Config</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-sky-600 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all font-medium" href="#">
+<span class="material-symbols-outlined">settings_heart</span>
+<span>Processing</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-sky-600 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all font-medium" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span>Diagnostic Results</span>
+</a>
+</nav>
+<div class="mt-auto pb-12 space-y-1 border-t border-slate-100 dark:border-slate-800 pt-4">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-sky-600 transition-all" href="#">
+<span class="material-symbols-outlined">help</span>
+<span>Support</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-error transition-all" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span>Sign Out</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 mt-16 p-8 min-h-screen">
+<!-- Header & CTA Section -->
+<div class="flex justify-between items-end mb-10 max-w-7xl mx-auto">
+<div class="space-y-1">
+<span class="text-xs font-bold text-primary tracking-widest uppercase">System Overview</span>
+<h2 class="text-4xl font-bold text-on-surface tracking-tight">Clinical Insights</h2>
+</div>
+<button class="flex items-center gap-2 px-6 py-3.5 bg-gradient-to-br from-primary to-primary-container text-white rounded-full font-semibold shadow-lg hover:shadow-xl transition-all hover:scale-[1.02] active:scale-[0.98]">
+<span class="material-symbols-outlined">add</span>
+<span>New MRI Screening</span>
+</button>
+</div>
+<div class="max-w-7xl mx-auto space-y-8">
+<!-- Bento Grid Metrics -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<!-- Main Stat: Scans Processed -->
+<div class="md:col-span-4 bg-surface-container-lowest rounded-full p-8 shadow-[8px_24px_rgba(25,28,29,0.06)] flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<span class="p-3 bg-secondary-container rounded-full text-primary">
+<span class="material-symbols-outlined">neurology</span>
+</span>
+<span class="text-primary text-xs font-bold">+12% vs LW</span>
+</div>
+<div>
+<p class="text-on-surface-variant font-medium mb-1">Total Scans (7d)</p>
+<h3 class="text-6xl font-extrabold text-primary tracking-tighter">1,284</h3>
+</div>
+</div>
+<!-- Average Confidence Score Card -->
+<div class="md:col-span-4 bg-surface-container-low rounded-full p-8 flex flex-col justify-between border border-primary/5">
+<div class="flex justify-between items-start">
+<span class="p-3 bg-white rounded-full text-primary">
+<span class="material-symbols-outlined">verified</span>
+</span>
+</div>
+<div>
+<p class="text-on-surface-variant font-medium mb-1">Avg. Confidence</p>
+<div class="flex items-baseline gap-2">
+<h3 class="text-6xl font-extrabold text-on-surface tracking-tighter">94.2</h3>
+<span class="text-xl font-bold text-on-surface-variant">%</span>
+</div>
+</div>
+</div>
+<!-- Small Info Cards Stack -->
+<div class="md:col-span-4 grid grid-cols-1 gap-6">
+<div class="bg-surface-container-highest rounded-full px-8 py-6 flex items-center justify-between">
+<div>
+<p class="text-xs font-bold text-on-surface-variant uppercase tracking-tighter">Uptime</p>
+<p class="text-2xl font-extrabold text-on-surface">99.98%</p>
+</div>
+<div class="h-10 w-24 bg-primary/10 rounded-full flex items-center justify-center">
+<div class="flex gap-1">
+<div class="w-1 h-3 bg-primary rounded-full"></div>
+<div class="w-1 h-5 bg-primary rounded-full"></div>
+<div class="w-1 h-4 bg-primary rounded-full"></div>
+<div class="w-1 h-6 bg-primary rounded-full"></div>
+<div class="w-1 h-4 bg-primary rounded-full"></div>
+</div>
+</div>
+</div>
+<div class="bg-primary text-white rounded-full px-8 py-6 flex items-center justify-between overflow-hidden relative">
+<div class="relative z-10">
+<p class="text-xs font-bold text-primary-fixed-dim uppercase tracking-tighter">Pending Reviews</p>
+<p class="text-2xl font-extrabold">14 Cases</p>
+</div>
+<span class="material-symbols-outlined text-5xl opacity-20 rotate-12 relative z-10">clinical_notes</span>
+<!-- Suble glow -->
+<div class="absolute inset-0 bg-gradient-to-tr from-white/10 to-transparent opacity-50"></div>
+</div>
+</div>
+</div>
+<!-- Distribution & Visualization Section -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+<!-- Classification Distribution -->
+<div class="md:col-span-5 bg-white rounded-full p-10 shadow-sm border border-slate-50">
+<h4 class="text-xl font-bold mb-8 flex items-center gap-2">
+<span class="w-2 h-6 bg-primary rounded-full"></span>
+                        Classification Distribution
+                    </h4>
+<div class="space-y-6">
+<!-- CN -->
+<div class="space-y-2">
+<div class="flex justify-between text-sm">
+<span class="font-bold text-on-surface">Cognitively Normal (CN)</span>
+<span class="text-on-surface-variant">540 cases (42%)</span>
+</div>
+<div class="w-full h-3 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[42%]"></div>
+</div>
+</div>
+<!-- MCI -->
+<div class="space-y-2">
+<div class="flex justify-between text-sm">
+<span class="font-bold text-on-surface">Mild Cognitive Impairment (MCI)</span>
+<span class="text-on-surface-variant">411 cases (32%)</span>
+</div>
+<div class="w-full h-3 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[32%]"></div>
+</div>
+</div>
+<!-- AD -->
+<div class="space-y-2">
+<div class="flex justify-between text-sm">
+<span class="font-bold text-on-surface">Alzheimer's Disease (AD)</span>
+<span class="text-on-surface-variant">333 cases (26%)</span>
+</div>
+<div class="w-full h-3 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-tertiary w-[26%]"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent Activity Table-less List -->
+<div class="md:col-span-7">
+<div class="flex justify-between items-center mb-6 px-2">
+<h4 class="text-xl font-bold flex items-center gap-2">
+<span class="w-2 h-6 bg-secondary rounded-full"></span>
+                            Recent Screenings
+                        </h4>
+<button class="text-primary font-bold text-sm hover:underline">View All</button>
+</div>
+<div class="space-y-3">
+<!-- Activity Item 1 -->
+<div class="group flex items-center justify-between p-5 bg-white hover:bg-surface-container-low rounded-full transition-all cursor-pointer">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center font-bold text-primary">JD</div>
+<div>
+<p class="font-bold text-on-surface">Julianne Davenport</p>
+<p class="text-xs text-on-surface-variant">T1-Weighted MRI • Oct 24, 2023</p>
+</div>
+</div>
+<div class="flex items-center gap-8">
+<div class="text-right">
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest block mb-1">Prediction</span>
+<span class="px-3 py-1 bg-surface-container-lowest border border-primary/20 text-primary rounded-full text-xs font-bold">CN (98%)</span>
+</div>
+<span class="material-symbols-outlined text-slate-300 group-hover:text-primary transition-colors">chevron_right</span>
+</div>
+</div>
+<!-- Activity Item 2 -->
+<div class="group flex items-center justify-between p-5 bg-white hover:bg-surface-container-low rounded-full transition-all cursor-pointer">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center font-bold text-primary">MS</div>
+<div>
+<p class="font-bold text-on-surface">Marcus Sterling</p>
+<p class="text-xs text-on-surface-variant">FLAIR MRI • Oct 23, 2023</p>
+</div>
+</div>
+<div class="flex items-center gap-8">
+<div class="text-right">
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest block mb-1">Prediction</span>
+<span class="px-3 py-1 bg-tertiary-fixed text-on-tertiary-fixed-variant rounded-full text-xs font-bold">AD (92%)</span>
+</div>
+<span class="material-symbols-outlined text-slate-300 group-hover:text-primary transition-colors">chevron_right</span>
+</div>
+</div>
+<!-- Activity Item 3 -->
+<div class="group flex items-center justify-between p-5 bg-white hover:bg-surface-container-low rounded-full transition-all cursor-pointer">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center font-bold text-primary">EL</div>
+<div>
+<p class="font-bold text-on-surface">Elena Lavoie</p>
+<p class="text-xs text-on-surface-variant">T2-Weighted MRI • Oct 23, 2023</p>
+</div>
+</div>
+<div class="flex items-center gap-8">
+<div class="text-right">
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest block mb-1">Prediction</span>
+<span class="px-3 py-1 bg-secondary-container text-on-secondary-fixed-variant rounded-full text-xs font-bold">MCI (88%)</span>
+</div>
+<span class="material-symbols-outlined text-slate-300 group-hover:text-primary transition-colors">chevron_right</span>
+</div>
+</div>
+<!-- Activity Item 4 -->
+<div class="group flex items-center justify-between p-5 bg-white hover:bg-surface-container-low rounded-full transition-all cursor-pointer">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center font-bold text-primary">RK</div>
+<div>
+<p class="font-bold text-on-surface">Robert Kagawa</p>
+<p class="text-xs text-on-surface-variant">T1-Weighted MRI • Oct 22, 2023</p>
+</div>
+</div>
+<div class="flex items-center gap-8">
+<div class="text-right">
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest block mb-1">Prediction</span>
+<span class="px-3 py-1 bg-surface-container-lowest border border-primary/20 text-primary rounded-full text-xs font-bold">CN (99%)</span>
+</div>
+<span class="material-symbols-outlined text-slate-300 group-hover:text-primary transition-colors">chevron_right</span>
+</div>
+</div>
+<!-- Activity Item 5 -->
+<div class="group flex items-center justify-between p-5 bg-white hover:bg-surface-container-low rounded-full transition-all cursor-pointer">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center font-bold text-primary">PH</div>
+<div>
+<p class="font-bold text-on-surface">Patricia Hayes</p>
+<p class="text-xs text-on-surface-variant">Functional MRI • Oct 22, 2023</p>
+</div>
+</div>
+<div class="flex items-center gap-8">
+<div class="text-right">
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest block mb-1">Prediction</span>
+<span class="px-3 py-1 bg-secondary-container text-on-secondary-fixed-variant rounded-full text-xs font-bold">MCI (91%)</span>
+</div>
+<span class="material-symbols-outlined text-slate-300 group-hover:text-primary transition-colors">chevron_right</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Diagnostic Overlay - AI Insight -->
+<div class="bg-surface/70 backdrop-blur-xl border border-primary/10 rounded-[2rem] p-8 mt-12 flex flex-col md:flex-row items-center gap-8 relative overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-primary shadow-[4px_0_12px_rgba(1,98,158,0.3)]"></div>
+<div class="md:w-1/3 text-center md:text-left">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 bg-primary/10 text-primary rounded-full text-xs font-bold mb-4">
+<span class="material-symbols-outlined text-[14px]">auto_awesome</span>
+                        AI Diagnostics
+                    </span>
+<h3 class="text-2xl font-bold mb-3 tracking-tight">Active Intelligence Active</h3>
+<p class="text-on-surface-variant text-sm leading-relaxed">System is currently training on new edge cases from the 14 pending reviews. Confidence metrics are expected to rise by 0.4% after the next cycle.</p>
+</div>
+<div class="md:w-2/3 flex items-center justify-center gap-4 py-4">
+<div class="flex flex-col items-center">
+<div class="w-16 h-16 rounded-2xl bg-surface-container-lowest flex items-center justify-center mb-2 shadow-sm">
+<span class="material-symbols-outlined text-primary">memory</span>
+</div>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase">Neural Core</span>
+</div>
+<div class="w-12 h-[2px] bg-primary/10"></div>
+<div class="flex flex-col items-center">
+<div class="w-16 h-16 rounded-2xl bg-surface-container-lowest flex items-center justify-center mb-2 shadow-sm">
+<span class="material-symbols-outlined text-primary">database</span>
+</div>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase">Datasets</span>
+</div>
+<div class="w-12 h-[2px] bg-primary/10"></div>
+<div class="flex flex-col items-center">
+<div class="w-16 h-16 rounded-2xl bg-surface-container-lowest flex items-center justify-center mb-2 shadow-sm">
+<span class="material-symbols-outlined text-primary">radar</span>
+</div>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase">Prediction</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Decoration -->
+<footer class="max-w-7xl mx-auto py-12 flex justify-between border-t border-slate-100 dark:border-slate-800 mt-12">
+<p class="text-xs text-on-surface-variant font-medium">© 2023 Synapse Clinical MRI System. v2.4.0</p>
+<div class="flex gap-6">
+<a class="text-xs text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Protocol</a>
+<a class="text-xs text-on-surface-variant hover:text-primary transition-colors" href="#">Compliance Status</a>
+<a class="text-xs text-on-surface-variant hover:text-primary transition-colors" href="#">System Logs</a>
+</div>
+</footer>
+</main>
+</body></html>

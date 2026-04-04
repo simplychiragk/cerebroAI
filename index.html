@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CerebroAI — MRI Neurological Screening</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600;1,700&family=Inter:wght@300;400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <span class="nav-brand">CerebroAI</span>
+  <div class="nav-links">
+    <a href="#" data-view="upload" class="active">Home</a>
+    <a href="#" data-view="processing">Processing</a>
+    <a href="#" data-view="results">Results</a>
+  </div>
+  <button class="nav-cta" id="btn-nav-analyze" data-view="upload">Analyze →</button>
+</nav>
+
+<!-- ============= UPLOAD VIEW ============= -->
+<section id="view-upload" class="view active">
+  <div class="main">
+    <div class="container">
+      <!-- Hero -->
+      <div style="margin-bottom:20px">
+        <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:24px">BinaryBros · PeaceOfCode 2026</p>
+        <h1 class="heading-xl">Brain triage,<br><span class="italic">instantly.</span></h1>
+        <p class="desc">A clinician uploads a T1-weighted MRI scan. CerebroAI classifies cognitive state and generates Grad-CAM heatmaps in seconds — helping decide when to refer, without a specialist on-site.</p>
+      </div>
+      <div style="display:flex;gap:12px;margin-top:28px">
+        <label class="btn-primary" for="mri-file-input" style="cursor:pointer">Analyze a scan →</label>
+        <a href="#" class="btn-outline" data-view="processing">How it works</a>
+        <input type="file" id="mri-file-input" class="file-input-hidden" accept=".nii,.nii.gz,.npz">
+      </div>
+
+      <!-- Upload state (hidden by default, shown after file select) -->
+      <div id="upload-success" style="display:none;margin-top:32px;background:var(--green-bg);border:1px solid var(--primary);border-radius:12px;padding:20px 24px">
+        <div style="display:flex;align-items:center;gap:12px">
+          <span class="material-symbols-outlined" style="color:var(--primary)">check_circle</span>
+          <div>
+            <strong id="upload-filename" style="font-size:0.92rem">—</strong>
+            <span id="upload-filesize" style="font-size:0.78rem;color:var(--text-muted);margin-left:8px">—</span>
+          </div>
+          <label for="mri-file-input" style="margin-left:auto;cursor:pointer;font-size:0.78rem;color:var(--primary);font-weight:600;text-decoration:underline">Change</label>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-row">
+        <div class="stat">
+          <div class="stat-value">87.5%</div>
+          <div class="stat-label">Binary accuracy</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">64.88%</div>
+          <div class="stat-label">3-class accuracy</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">216</div>
+          <div class="stat-label">MRI subjects</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">3</div>
+          <div class="stat-label">Cognitive classes</div>
+        </div>
+      </div>
+
+      <!-- What CerebroAI Does -->
+      <div class="label">WHAT CEREBROAI DOES</div>
+      <h2 class="heading-lg">Classification first, <span class="italic">always.</span></h2>
+      <p class="desc" style="margin-bottom:28px">The most important question for a clinician isn't the exact diagnosis — it's how urgent it is. CerebroAI is built around that. Cognitive classification is the primary output. GradCAM visualization is secondary.</p>
+
+      <div class="category-cards">
+        <div class="category-card cn">
+          <h5 style="color:var(--primary)">Normal (CN)</h5>
+          <p>No referral needed. Routine cognitive monitoring advised.</p>
+        </div>
+        <div class="category-card mci">
+          <h5 style="color:var(--orange)">Mild (MCI)</h5>
+          <p>Follow-up in 6 months. Repeat MRI and cognitive testing.</p>
+        </div>
+        <div class="category-card ad">
+          <h5 style="color:var(--red)">Alzheimer's (AD)</h5>
+          <p>Urgent referral. Refer to neuro-radiology specialist promptly.</p>
+        </div>
+      </div>
+
+      <!-- Config Section -->
+      <hr class="divider">
+      <div class="label">CONFIGURE SCREENING</div>
+      <h2 class="heading-lg">Set <span class="italic">parameters</span></h2>
+
+      <div class="config-grid">
+        <div class="config-card">
+          <div class="config-label">Classification Mode</div>
+          <div class="radio-option selected" data-mode="binary">
+            <div class="radio-dot"></div>
+            <div class="radio-text"><strong>Binary</strong><span>CN vs. AD</span></div>
+          </div>
+          <div class="radio-option" data-mode="multiclass" style="margin-top:8px">
+            <div class="radio-dot"></div>
+            <div class="radio-text"><strong>Multi-class</strong><span>CN vs. MCI vs. AD</span></div>
+          </div>
+        </div>
+        <div class="config-card">
+          <div class="config-label">Patient Info <span style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--text-muted)">· auto-filled from CSV</span></div>
+          <input type="text" class="form-input" id="patient-id" placeholder="Subject ID (e.g. 136_S_1227)" style="margin-bottom:10px">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+            <input type="number" class="form-input" id="patient-age" placeholder="Age">
+            <select class="form-select" id="patient-sex">
+              <option>Unspecified</option>
+              <option>Male</option>
+              <option>Female</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Start -->
+      <div style="text-align:center;margin-top:44px">
+        <button class="btn-primary" id="btn-start-screening" disabled style="padding:16px 36px;font-size:0.92rem">
+          Start screening →
+        </button>
+        <p style="margin-top:10px;font-size:0.68rem;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;color:var(--text-muted)" id="awaiting-text">AWAITING SCAN UPLOAD</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============= PROCESSING VIEW ============= -->
+<section id="view-processing" class="view">
+  <div class="main">
+    <div class="container">
+      <div class="label">THE PROCESS</div>
+      <h1 class="heading-xl">How <span class="italic">CerebroAI</span> works</h1>
+      <p class="desc" style="margin-bottom:48px">From an MRI scan uploaded at a rural clinic to a classification decision — here's what happens.</p>
+
+      <div class="step" id="step-1">
+        <div class="step-num queued">1</div>
+        <div class="step-body">
+          <div class="step-title">MRI preprocessing</div>
+          <div class="step-desc">Volume is loaded from NIfTI format, intensity-normalized, and spatially resampled to 96 × 96 × 96 voxels — identical to training conditions.</div>
+          <div class="tech-box" style="margin-top:10px">Resample to 96³ · Z-score normalize · Extract axial slices 30–60</div>
+          <div class="step-status queued">QUEUED</div>
+          <div class="step-progress"><div class="step-progress-fill" style="width:0%"></div></div>
+        </div>
+      </div>
+
+      <div class="step" id="step-2">
+        <div class="step-num queued">2</div>
+        <div class="step-body">
+          <div class="step-title">Slice extraction & augmentation</div>
+          <div class="step-desc">30 hippocampal-focused axial slices are extracted and converted to 3-channel inputs. Test-time augmentation is applied for robust predictions.</div>
+          <div class="step-status queued">QUEUED</div>
+          <div class="step-progress"><div class="step-progress-fill" style="width:0%"></div></div>
+        </div>
+      </div>
+
+      <div class="step" id="step-3">
+        <div class="step-num queued">3</div>
+        <div class="step-body">
+          <div class="step-title">EfficientNet-B0 inference</div>
+          <div class="step-desc">The slices pass through a fine-tuned EfficientNet-B0 backbone. Classification head produces probability scores for each cognitive class.</div>
+          <div class="step-status queued">QUEUED</div>
+          <div class="step-progress"><div class="step-progress-fill" style="width:0%"></div></div>
+        </div>
+      </div>
+
+      <div class="step" id="step-4" style="margin-bottom:0">
+        <div class="step-num queued">4</div>
+        <div class="step-body">
+          <div class="step-title">GradCAM + AI summary</div>
+          <div class="step-desc">Gradient-weighted class activation mapping highlights which brain region the model focused on. An LLM generates a plain-language clinical summary.</div>
+          <div class="tech-box" style="margin-top:10px">
+            CN → No referral · MCI → Follow-up · AD → Urgent referral
+          </div>
+          <div class="step-status queued">QUEUED</div>
+          <div class="step-progress"><div class="step-progress-fill" style="width:0%"></div></div>
+        </div>
+      </div>
+
+      <!-- Architecture Section -->
+      <hr class="divider">
+      <div class="label">ARCHITECTURE</div>
+      <h2 class="heading-lg">The <span class="italic">model</span></h2>
+      <p class="desc" style="margin-bottom:24px">EfficientNet-B0 pretrained on ImageNet, fine-tuned on 216 ADNI subjects using a freeze → unfreeze strategy. Two classification heads share one backbone — one for binary (CN vs AD), one for 3-class (CN vs MCI vs AD).</p>
+
+      <div style="background:var(--surface);border:1px solid var(--border-light);border-radius:12px;padding:28px;text-align:center">
+        <div class="tech-box" style="background:var(--green-bg);border-color:var(--primary);margin-bottom:12px">Input volume · 96 × 96 × 96 → 30 axial slices → 224 × 224 RGB</div>
+        <div style="color:var(--text-muted);margin:8px 0">↓</div>
+        <div class="tech-box" style="background:var(--green-bg);border-color:var(--primary);margin-bottom:12px">EfficientNet-B0 backbone · 1280-dim features</div>
+        <div style="color:var(--text-muted);margin:8px 0">↓</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div class="tech-box">Binary head<br><span style="font-size:0.75rem;color:var(--text-muted)">2 classes · 87.5% acc</span></div>
+          <div class="tech-box">Multi-class head<br><span style="font-size:0.75rem;color:var(--text-muted)">3 classes · 64.88% acc</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============= RESULTS VIEW ============= -->
+<section id="view-results" class="view">
+  <div class="main">
+    <div class="container-wide">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:32px">
+        <div>
+          <div class="label">SCREENING RESULT</div>
+          <h1 class="heading-lg" style="margin-bottom:0">Diagnostic <span class="italic">analysis</span></h1>
+        </div>
+        <div style="display:flex;gap:10px">
+          <button class="btn-outline" onclick="printReport()" style="padding:10px 20px;font-size:0.8rem">Export PDF</button>
+          <button class="btn-primary btn-new-screening" style="padding:10px 20px;font-size:0.8rem">New scan →</button>
+        </div>
+      </div>
+
+      <!-- Classification Result -->
+      <div class="result-hero">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px">
+          <div>
+            <div style="font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--primary);margin-bottom:6px">AI CLASSIFICATION</div>
+            <div class="result-prediction" id="res-prediction">—</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:20px">
+            <div id="res-risk-chip" class="risk-chip low">—</div>
+            <div style="text-align:right">
+              <div class="result-confidence" id="res-confidence">—</div>
+              <div style="font-size:0.62rem;font-weight:600;text-transform:uppercase;color:var(--text-muted)">CONFIDENCE</div>
+            </div>
+          </div>
+        </div>
+        <div class="result-meta">
+          <span>Patient: <strong id="res-patient-id">—</strong></span>
+          <span>Age / Sex: <strong id="res-patient-age">—</strong></span>
+          <span>Mode: <strong id="res-mode">—</strong></span>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <!-- Left: GradCAM -->
+        <div>
+          <div class="label">ATTENTION MAP</div>
+          <div class="gradcam-box">
+            <img id="res-gradcam" alt="GradCAM visualization" style="display:none">
+          </div>
+        </div>
+
+        <!-- Right: Probs + Summary -->
+        <div>
+          <div class="label">PROBABILITY DISTRIBUTION</div>
+          <div style="background:var(--surface);border:1px solid var(--border-light);border-radius:12px;padding:20px;margin-bottom:16px">
+            <div class="prob-row">
+              <div class="prob-header"><span>AD (Alzheimer's)</span><strong style="color:var(--red)" id="prob-ad-val">0%</strong></div>
+              <div class="prob-track"><div class="prob-fill ad" id="prob-ad" style="width:0%"></div></div>
+            </div>
+            <div class="prob-row">
+              <div class="prob-header"><span>MCI (Mild)</span><strong style="color:var(--orange)" id="prob-mci-val">0%</strong></div>
+              <div class="prob-track"><div class="prob-fill mci" id="prob-mci" style="width:0%"></div></div>
+            </div>
+            <div class="prob-row">
+              <div class="prob-header"><span>CN (Normal)</span><strong style="color:var(--primary)" id="prob-cn-val">0%</strong></div>
+              <div class="prob-track"><div class="prob-fill cn" id="prob-cn" style="width:0%"></div></div>
+            </div>
+          </div>
+
+          <div class="insights-box">
+            <h4>AI Clinical Summary</h4>
+            <p id="res-summary">—</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Disclaimer -->
+      <div class="disclaimer">
+        <div class="disclaimer-title">Known limitations</div>
+        <p>Binary classification (CN vs AD) is reliable at 87.5% balanced accuracy. Multi-class prediction achieves 64.88% accuracy — the model may occasionally misclassify MCI cases. Always treat the binary classification as the primary signal. This tool is for screening assistance only. Final diagnosis must be confirmed by a certified neurologist.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  CerebroAI · BinaryBros · PeaceOfCode 2026
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>
