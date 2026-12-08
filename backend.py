@@ -35,11 +35,12 @@ except Exception as e:
 # --- Try to import groq for AI summaries ---
 GROQ_API_KEY = os.getenv("GROQ_API_KEY")
 groq_client = None
-try:
-    from groq import Groq
-    groq_client = Groq(api_key=GROQ_API_KEY)
-except Exception:
-    print("Groq SDK not available — using fallback summaries")
+if GROQ_API_KEY:
+    try:
+        from groq import Groq
+        groq_client = Groq(api_key=GROQ_API_KEY)
+    except Exception:
+        print("Groq could not be initialized — using fallback summaries")
 
 # --- Model definitions (must match checkpoint architecture) ---
 class BinaryModel(nn.Module):

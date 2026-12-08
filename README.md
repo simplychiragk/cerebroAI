@@ -487,6 +487,8 @@ GPU is strongly recommended (CUDA). The system falls back to CPU automatically.
 
 ### Start the server
 
+Set `GROQ_API_KEY` in the server environment to enable AI summaries. If it is unset, the app uses its built-in summaries.
+
 ```bash
 python backend.py
 ```
